@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoubtDeck | Doubt Solving Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">?</span>
+          <span class="brand-text">DoubtDeck</span>
+        </div>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#subjects">Subjects</a>
+          <a href="#ask">Ask a Doubt</a>
+        </div>
+        <div class="auth-panel">
+          <div class="user-chip" id="userChip">
+            <span class="user-status-dot"></span>
+            <span id="userLabel">Local Student - Grade 8</span>
+          </div>
+          <button class="btn btn-secondary auth-btn" id="loginBtn" type="button">Edit Profile</button>
+          <button class="btn btn-secondary auth-btn" id="logoutBtn" type="button">Reset Profile</button>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <section class="hero-copy">
+          <p class="eyebrow">STUDY SUPPORT THAT ACTUALLY RESPONDS</p>
+          <h1>Ask doubts. Share answers. Learn together.</h1>
+          <p class="hero-text">
+            A focused doubt-solving platform where everyone can browse, post, answer,
+            and earn recognition using a simple local participant profile.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ask">Post Your Doubt</a>
+            <a class="btn btn-secondary" href="#posts">Browse Recent Doubts</a>
+          </div>
+          <div class="hero-stats">
+            <article>
+              <strong>Open Viewing</strong>
+              <span>all students can browse doubts</span>
+            </article>
+            <article>
+              <strong>Profile Mode</strong>
+              <span>no Google login required</span>
+            </article>
+            <article>
+              <strong>Active Rewards</strong>
+              <span>points and badges for participation</span>
+            </article>
+          </div>
+        </section>
+
+        <aside class="hero-card">
+          <div class="pulse-ring"></div>
+          <p class="card-label">Community Rules</p>
+          <div class="doubt-item">
+            <span class="tag math">Browse</span>
+            <h3>All students can view doubts and learn from shared questions.</h3>
+            <p>The platform stays open for reading so everyone benefits from the discussion.</p>
+          </div>
+          <div class="doubt-item">
+            <span class="tag science">Answer</span>
+            <h3>Any visitor can answer using a saved local profile.</h3>
+            <p>Each solution is linked to one local participant profile for clear ownership.</p>
+          </div>
+          <div class="doubt-item highlight">
+            <span class="tag coding">Active Users</span>
+            <h3>Helpful students earn points, badges, and leaderboard visibility.</h3>
+            <p>Regular solvers are highlighted to encourage consistent peer learning.</p>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">WHY IT WORKS</p>
+          <h2>Built for open doubt sharing and active participation</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Open doubt viewing</h3>
+            <p>Anyone on the platform can read submitted questions and learn from the discussion feed.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Login-free participation</h3>
+            <p>Students can post and solve doubts instantly through a browser-saved participant profile.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Owner-only controls</h3>
+            <p>Edit and Delete buttons appear only for the same local participant who created the content.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Persistent local feed</h3>
+            <p>Doubts, answers, and points are stored in the browser so the platform keeps working without login.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Helpful answer threads</h3>
+            <p>Students can answer open doubts and build collaborative explanations under each post.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Active participation rewards</h3>
+            <p>Helpful solvers are highlighted with points, badges, and leaderboard rankings.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section rewards-section" id="rewards">
+        <div class="section-heading">
+          <p class="eyebrow">REWARDS</p>
+          <h2>Earn points by asking and helping</h2>
+        </div>
+        <div class="rewards-layout">
+          <div class="rewards-panel">
+            <article class="reward-stat">
+              <span class="reward-label">Your points</span>
+              <strong id="pointsValue">0</strong>
+            </article>
+            <article class="reward-stat">
+              <span class="reward-label">Doubts posted</span>
+              <strong id="doubtCountValue">0</strong>
+            </article>
+            <article class="reward-stat">
+              <span class="reward-label">Answers posted</span>
+              <strong id="answerCountValue">0</strong>
+            </article>
+          </div>
+          <div class="leaderboard-panel">
+            <div class="leaderboard-header">
+              <h3>Top helpers</h3>
+              <span>Leaderboard</span>
+            </div>
+            <ol class="leaderboard-list" id="leaderboardList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section subjects-section" id="subjects">
+        <div class="section-heading">
+          <p class="eyebrow">SUBJECT ZONES</p>
+          <h2>Pick your learning lane</h2>
+        </div>
+        <div class="subjects-grid">
+          <article class="subject-card">
+            <h3>Mathematics</h3>
+            <p>Algebra, geometry, trigonometry, calculus and more.</p>
+          </article>
+          <article class="subject-card">
+            <h3>Science</h3>
+            <p>Physics, chemistry, biology and concept clearing sessions.</p>
+          </article>
+          <article class="subject-card">
+            <h3>Programming</h3>
+            <p>HTML, CSS, JavaScript, Python and coding logic help.</p>
+          </article>
+          <article class="subject-card">
+            <h3>Languages</h3>
+            <p>Grammar doubts, writing structure and comprehension guidance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section ask-section" id="ask">
+        <div class="section-heading">
+          <p class="eyebrow">ASK NOW</p>
+          <h2>Submit your doubt</h2>
+        </div>
+        <div class="ask-layout">
+          <form class="ask-form" id="doubtForm">
+            <div class="login-guard" id="loginGuard">
+              Google login is disabled. Your browser now uses a local participant profile for posting, answering, and ownership.
+            </div>
+            <label>
+              Your name
+              <input type="text" id="studentName" placeholder="Enter your name" required>
+            </label>
+            <label>
+              Grade
+              <input type="text" id="studentGrade" placeholder="Enter your grade" required>
+            </label>
+            <label>
+              Subject
+              <select id="subject" required>
+                <option value="">Choose a subject</option>
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>Programming</option>
+                <option>English</option>
+                <option>Social Studies</option>
+              </select>
+            </label>
+            <label>
+              Your doubt
+              <textarea id="question" rows="6" placeholder="Type your question here..." required></textarea>
+            </label>
+            <div class="upload-block">
+              <p class="upload-title">Add doubt photo</p>
+              <p class="upload-text">Choose from gallery or open your camera on supported mobile browsers.</p>
+              <label class="upload-box" for="doubtImage">
+                <span class="upload-icon">+</span>
+                <span>Select image from gallery / camera</span>
+                <input type="file" id="doubtImage" accept="image/*" capture="environment">
+              </label>
+              <div class="image-preview" id="imagePreview" hidden>
+                <img id="previewImage" alt="Selected doubt attachment preview">
+                <p id="imageName"></p>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Send Doubt</button>
+            <p class="form-note" id="formMessage">Your doubt will be saved to the live cloud database using your name and grade profile.</p>
+          </form>
+
+          <div class="support-panel">
+            <h3>How ownership is protected</h3>
+            <ul>
+              <li>Everyone can view doubts submitted by other students</li>
+              <li>Google login is disabled for this version</li>
+              <li>Each browser saves only a local name and grade profile</li>
+              <li>Doubts and answers are linked to that saved profile</li>
+              <li>Edit and Delete stay hidden for all non-owners</li>
+              <li>Active users earn points, badges, and leaderboard recognition</li>
+            </ul>
+            <div class="support-quote">
+              <p>"The platform stays open for learning and contribution, without depending on Google sign-in."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="posts">
+        <div class="section-heading">
+          <p class="eyebrow">RECENT DOUBTS</p>
+          <h2>Student doubt posts</h2>
+        </div>
+        <div class="posts-grid" id="postsGrid">
+          <article class="post-card empty-post" id="emptyPost">
+            <h3>No doubt posted yet</h3>
+            <p>All visitors can read doubts here, and local participants can post, answer, earn points, and build their activity rank.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
